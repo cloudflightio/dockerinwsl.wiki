@@ -1,6 +1,8 @@
 This Page is a loose collections of tasks users found worth sharing. If you think something is missing here, just add it under a new headline.
 
-## How to use env-vars set in windows in places "inside" the docker disto (e.g. Vars for docker-compose files)?
+## Snyc Env-Vars from Win32 to WSL
+
+**How to use env-vars set in windows in places "inside" the docker disto (e.g. Vars for docker-compose files)?**
 
 > **TL;DR** Use the ẀSLENV` variable to share environment-variables between wsl and windows. See https://devblogs.microsoft.com/commandline/share-environment-vars-between-wsl-and-windows/ for details on how to use this.
 
