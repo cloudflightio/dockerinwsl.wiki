@@ -4,6 +4,6 @@ We try to gather some community-sourced documentation here. Please feel free to 
 
 Following Pages might be a good place to start if you need help:
 
-* [Known Issues]
-* [Troubleshooting]
-* [FAQ]
+* [Known Issues](https://github.com/cloudflightio/dockerinwsl/wiki/Known-Issues)
+* [Troubleshooting](https://github.com/cloudflightio/dockerinwsl/wiki/Troubleshooting)
+* [HowTos](https://github.com/cloudflightio/dockerinwsl/wiki/HowTos)
