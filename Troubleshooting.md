@@ -28,6 +28,8 @@ Depending on the IP ranges used by your local networks, there is a chance a coll
 }
 ```
 
+> :information_source: Also check your existing docker networks (`wsl -d clf_dockerinwsl -- sh -c 'docker network ls -q ^| xargs docker network inspect'`). There might be old ones that are still using the old network-range, messing with your routing.
+
 # Get all Ports exported by WSL
 
 To get all ports WSL is providing as "localhost"-ports run the following in a elevated powershell:
