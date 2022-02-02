@@ -10,6 +10,8 @@ From in there, you can execute this command to manually start the docker daemon:
 
 This will allow you to see any potential syntax errors or other errors the docker daemon encounters when starting.
 
+> :information_source: If you just want to start docker double-click on the link in the Startup Folder (open with Win+R > type `shell:startup`)
+
 # No route to host
 
 > `docker: Error response from daemon: Get "<address>": dial tcp <IP>: connect: no route to host.`
@@ -32,7 +34,7 @@ To get all ports WSL is providing as "localhost"-ports run the following in a el
 
 `Get-Process -Name "wsl*" | %{ Get-NetTCPConnection -OwningProcess $_.id -ErrorAction SilentlyContinue }`
 
-# Unable to connenct to forwarded port
+# Unable to connect to forwarded port
 
 Sometimes an exposed port is not reachable from the windows host. Please check the following things (preferably in this order):
 
