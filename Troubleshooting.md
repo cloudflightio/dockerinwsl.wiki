@@ -1,4 +1,4 @@
-Currently, this site is just a placeholder. Sorry! Please open an issue if you need help with something.
+This is a list of (hopefully) helpful snippets. Please open an issue if you need help with something that is not listed here.
 
 # Docker Daemon not starting
 
@@ -25,3 +25,9 @@ Depending on the IP ranges used by your local networks, there is a chance a coll
   ]
 }
 ```
+
+# Get all Ports exported by WSL
+
+To get all ports WSL is providing as "localhost"-ports run the following in a elevated powershell:
+
+`Get-Process -Name "wsl*" | %{ Get-NetTCPConnection -OwningProcess $_.id -ErrorAction SilentlyContinue }`
