@@ -31,3 +31,18 @@ Depending on the IP ranges used by your local networks, there is a chance a coll
 To get all ports WSL is providing as "localhost"-ports run the following in a elevated powershell:
 
 `Get-Process -Name "wsl*" | %{ Get-NetTCPConnection -OwningProcess $_.id -ErrorAction SilentlyContinue }`
+
+# Unable to connenct to forwarded port
+
+Sometimes an exposed port is not reachable from the windows host. Please check the following things (preferably in this order):
+
+1. Run `wsl -d clf_dockerinwsl` to connect to the WSL Docker Host. Make sure that the port is exposed by docker (`docker ps -a` look for `0.0.0.0:8080->8080/tcp` where 8080 is the port you want to connect to)
+2. Test the connection from inside WSL using `nc -vz 127.0.0.1:<port>` or `curl -v localhost:<port>` (maybe you have to install curl or nc first with `apk add nc curl`)
+3. If this works docker and docker-proxy is working fine. Next check if the WSL Process was able to open the port. Run `Get-Process -Name "wsl*" | %{ Get-NetTCPConnection -OwningProcess $_.id -ErrorAction SilentlyContinue }` in PowerShell as Administrator. Look for the port you want to connect to.
+4. Also check the open ports in WSL `netstat -tulpn` and in windows cmd with `netstat -ano -p tcp`.
+
+It is possible that a windows process is using the port "masking" your service: If `netstat -ano ...` in Win shows an open port and `Get-Process ...` does not, look at the process-id in netstat and find it in Taskmanager or by running `Get-Process <id>`. Shutdown the conflicting application. Maybe restart your machine.
+
+If everything is fine in Linux and nothing at all shows up in Windows it might has to do with the portexclusion list. Check it by running `netsh int ipv4 show excludedportrange protocol=tcp` in an admin-cmd. If the port falls between some given ranges it might help to restart winnet. Run `Restart-Service winnat` and check the ports again. The exclusion should be gone now. Restart wsl (`wsl --shutdown clf_dockerinwsl` followed by running the startup link in `shell:startup` (Win+R > shell:startup). After this restart the docker-container and test again.
+
+Last known option is a colliding port forwarding rule. Run `netsh interface portproxy show v4tov4` and check if something is configured here. WSL2 does not need portproxy for localhost connections. You can remove settings using `netsh interface portproxy delete` (see help command for details).
