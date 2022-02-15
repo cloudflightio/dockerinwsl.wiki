@@ -1,0 +1,10 @@
+## How long is the help on all windows versions?
+
+
+
+| Win Version                    | State               | Lines |
+| ------------------------------ | ------------------- | ----- |
+| Win10 Pro 20H2                 | Fresh               | 103   |
+| Win10 Pro 21H2 19044           | After wsl --install | 331   |
+| Win11 Enterprise 21H2 22000434 | Fresh               | 112   |
+
