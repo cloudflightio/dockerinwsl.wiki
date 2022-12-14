@@ -1,6 +1,6 @@
 This Page is a loose collections of tasks users found worth sharing. If you think something is missing here, just add it under a new headline.
 
-## Add a mirror-registry to 
+## Add a mirror-registry
 
 Sometimes you have to use internal mirror-registries (especially since the pull-policy change on docker.io). To do this you have to change the daemon.json config-file and restart docker-in-wsl. To access the right directory just execute `docker-wsl show-config` and edit the `daemon.json` file (be careful with line-endings - use a proper code-editor like VSCode or Notepad++).
 
